@@ -18,7 +18,7 @@ BrushSlider::BrushSlider(int minValue, int maxValue, int defaultValue) {
     m_spinBox->setValue(defaultValue);
 
     auto layout = new QHBoxLayout;
-    layout->setContentsMargins(QMargins());
+    layout->setContentsMargins({});
     layout->addWidget(slider);
     layout->addWidget(m_spinBox);
 
