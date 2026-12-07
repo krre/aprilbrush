@@ -12,32 +12,28 @@ Application::Application(int& argc, char* argv[]) : QApplication(argc, argv) {
     QSettings::setDefaultFormat(QSettings::IniFormat);
 #endif
 
+    FileSettings settings;
+    QLocale::setDefault(QLocale(settings.applicationLanguage().isEmpty() ? QLocale::system() : QLocale(settings.applicationLanguage())));
+
     installTranslators();
 }
 
 void Application::installTranslators() {
-    FileSettings settings;
-    QString language = settings.applicationLanguage();
-
-    if (language.isEmpty()) {
-        language = QLocale::system().name().split("_").first();
-    }
-
     auto qtTranslator = new QTranslator(this);
 
-    if (qtTranslator->load("qt_" + language, QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
+    if (qtTranslator->load(QLocale(), "qt", "_", QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
         installTranslator(qtTranslator);
     }
 
     auto qtbaseTranslator = new QTranslator(this);
 
-    if (qtbaseTranslator->load("qtbase_" + language, QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
+    if (qtbaseTranslator->load(QLocale(), "qtbase", "_", QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
         installTranslator(qtbaseTranslator);
     }
 
     auto appTranslator = new QTranslator(this);
 
-    if (appTranslator->load(QString("%1_%2").arg(PROJECT_NAME, language), ":/i18n")) {
+    if (appTranslator->load(QLocale(), PROJECT_NAME, "_", ":/i18n")) {
         installTranslator(appTranslator);
     }
 }
