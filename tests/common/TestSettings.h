@@ -7,5 +7,5 @@ protected:
     QVariant value(const QString& key, const QVariant& defaultValue = QVariant()) const override;
 
 private:
-    QHash<QString, QVariant> settings;
+    QHash<QString, QVariant> m_settings;
 };
