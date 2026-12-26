@@ -35,7 +35,7 @@ QString CanvasTabWidget::nextName() {
 void CanvasTabWidget::closeByIndex(int index) {
     if (index < 0) return;
 
-    Canvas* canvas = static_cast<Canvas*>(widget(index));
+    auto canvas = static_cast<Canvas*>(widget(index));
     m_undoGroup->removeStack(canvas->undoStack());
 
     removeTab(index);
