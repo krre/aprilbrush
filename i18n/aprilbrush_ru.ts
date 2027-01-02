@@ -272,6 +272,11 @@ Copyright © %7, Vladimir Zarypov</source>
 <context>
     <name>NewImage</name>
     <message>
+        <location filename="../src/ui/dialog/NewImage.cpp" line="11"/>
+        <source>New Image</source>
+        <translation>Новое изображение</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialog/NewImage.cpp" line="26"/>
         <source>Name:</source>
         <translation>Имя:</translation>
@@ -290,11 +295,6 @@ Copyright © %7, Vladimir Zarypov</source>
         <location filename="../src/ui/dialog/NewImage.cpp" line="22"/>
         <source>Screen Size</source>
         <translation>Размер экрана</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialog/NewImage.cpp" line="11"/>
-        <source>Create New Image</source>
-        <translation>Создать новое изображение</translation>
     </message>
 </context>
 <context>

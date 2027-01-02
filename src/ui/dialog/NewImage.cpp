@@ -8,7 +8,7 @@
 #include <QFormLayout>
 
 NewImage::NewImage(const QString& name, Settings* settings) : m_settings(settings) {
-    setWindowTitle(tr("Create New Image"));
+    setWindowTitle(tr("New Image"));
 
     m_nameEdit = new QLineEdit(name);
     connect(m_nameEdit, &QLineEdit::textChanged, this, &NewImage::onNameChanged);
